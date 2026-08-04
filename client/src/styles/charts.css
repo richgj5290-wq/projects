@@ -1,0 +1,340 @@
+/* ---------- Shared ---------- */
+
+.chart {
+  width: 100%;
+}
+
+.chart__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  opacity: 0.7;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.chart--stage .chart__meta {
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+/* ---------- Bar chart (multiple choice) ---------- */
+
+.barchart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.barchart--stage {
+  gap: 26px;
+}
+
+.barrow__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.barrow__label {
+  font-weight: 600;
+  font-size: 17px;
+  font-family: var(--font-serif);
+}
+
+.barchart--stage .barrow__label {
+  font-size: 30px;
+}
+
+.barrow__stat {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.barchart--stage .barrow__stat {
+  font-size: 24px;
+}
+
+.barrow__track {
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(16, 26, 36, 0.08);
+  overflow: hidden;
+}
+
+.screen--navy .barrow__track {
+  background: rgba(250, 247, 239, 0.1);
+}
+
+.barchart--stage .barrow__track {
+  height: 34px;
+  border-radius: 12px;
+}
+
+.barrow__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--forest-600), var(--forest-700));
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 4px;
+}
+
+.barrow__fill--leading {
+  background: linear-gradient(90deg, var(--gold-400), var(--gold-500));
+}
+
+/* ---------- Word cloud ---------- */
+
+.wordcloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em 1em;
+  padding: 12px;
+  min-height: 160px;
+}
+
+.wordcloud__empty {
+  opacity: 0.5;
+  font-size: 16px;
+  padding: 40px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.wordcloud__word {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, opacity 0.3s ease;
+  animation: wordIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wordcloud__word--a {
+  color: var(--forest-600);
+}
+.wordcloud__word--b {
+  color: var(--gold-500);
+}
+.wordcloud__word--c {
+  color: var(--navy-800);
+}
+.wordcloud__word--d {
+  color: #8a6a2c;
+}
+
+.screen--navy .wordcloud__word--a {
+  color: var(--gold-300);
+}
+.screen--navy .wordcloud__word--b {
+  color: var(--cream-100);
+}
+.screen--navy .wordcloud__word--c {
+  color: var(--gold-400);
+}
+.screen--navy .wordcloud__word--d {
+  color: #d7cba3;
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Histogram (rating) ---------- */
+
+.histogram {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 220px;
+  padding-top: 30px;
+}
+
+.histogram--stage {
+  height: 360px;
+  gap: 16px;
+  padding-top: 46px;
+}
+
+.histogram__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 8px;
+}
+
+.histogram__count {
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.histogram--stage .histogram__count {
+  font-size: 20px;
+}
+
+.histogram__bar {
+  width: 100%;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, var(--forest-600), var(--forest-700));
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 3px;
+}
+
+.histogram__value {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.histogram--stage .histogram__value {
+  font-size: 18px;
+}
+
+.histogram__mean {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.histogram--stage .histogram__mean {
+  font-size: 20px;
+  margin-top: 22px;
+}
+
+/* ---------- Agree / disagree gauge ---------- */
+
+.gauge__track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--forest-600), rgba(16, 26, 36, 0.08), var(--gold-500));
+  margin: 40px 6px 14px;
+}
+
+.screen--navy .gauge__track {
+  background: linear-gradient(90deg, var(--forest-600), rgba(250, 247, 239, 0.15), var(--gold-500));
+}
+
+.gauge--stage .gauge__track {
+  height: 22px;
+  margin: 60px 10px 20px;
+}
+
+.gauge__marker {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  border: 3px solid var(--cream-100);
+  box-shadow: var(--shadow-soft);
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge--stage .gauge__marker {
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-width: 4px;
+}
+
+.gauge__marker-label {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge--stage .gauge__marker-label {
+  top: -46px;
+  font-size: 20px;
+}
+
+.gauge__endlabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.gauge--stage .gauge__endlabels {
+  font-size: 16px;
+}
+
+.gauge__buckets {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+  height: 90px;
+  align-items: flex-end;
+}
+
+.gauge--stage .gauge__buckets {
+  height: 140px;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.gauge__bucket {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+}
+
+.gauge__bucket-bar {
+  width: 100%;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-500));
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 3px;
+}
+
+.gauge__bucket-label {
+  font-size: 10.5px;
+  text-align: center;
+  opacity: 0.65;
+  line-height: 1.15;
+}
+
+.gauge--stage .gauge__bucket-label {
+  font-size: 14px;
+}
